@@ -1,0 +1,131 @@
+<div class="pointer-events-none fixed left-3 top-0 z-40 w-[120px] md:left-auto md:right-10"
+     [style.--p]="progress()">
+
+  <!-- ส่วนที่แกว่ง จุดหมุนอยู่กลางสายคล้อง ที่ขอบบนจอ -->
+  <div [class.spider-idle]="!moving()" [class.spider-moving]="moving()"
+       style="transform-origin: 50% 0">
+
+    <!-- สายคล้อง: ยาวขึ้นตาม scroll -->
+    <div class="mx-auto w-[14px] transition-[height] duration-200 ease-out"
+         style="height: calc(1.5rem + var(--p, 0) * 50vh);
+                background: repeating-linear-gradient(135deg, #f0efdc 0 6px, #2a2a2a 6px 12px);
+                box-shadow: inset 2px 0 0 rgba(255,255,255,.18), inset -2px 0 0 rgba(0,0,0,.4)"></div>
+
+    <!-- คลิปโลหะ + ห่วง -->
+    <div class="mx-auto h-3 w-5 rounded-t-md border-2 border-b-0 border-[#8d8c7c]
+                bg-gradient-to-b from-[#e6e5d3] to-[#9a998a]"></div>
+    <div class="mx-auto -mb-2 h-4 w-3 rounded-full border-[3px] border-[#b9b8a6]"></div>
+
+    <div class="relative">
+      @if (bubble()) {
+        <div class="absolute left-[105%] top-[30%] z-10 whitespace-nowrap rounded-full bg-[#f0efdc] px-4 py-1 font-serif text-sm font-semibold text-[#111111] shadow-lg md:left-auto md:right-[105%]">
+          {{ bubble() }}
+        </div>
+      }
+
+      <button type="button" (click)="poke()" aria-label="มาสคอต"
+              class="pointer-events-auto block w-full cursor-pointer"
+              style="perspective: 700px">
+
+        <!-- ตัวบัตร -->
+        <div class="relative rounded-2xl bg-[#f0efdc] p-1.5 shadow-[0_14px_24px_rgba(0,0,0,0.55)]"
+             [class.spider-spin]="spinning()">
+
+          <!-- ช่องเจาะบัตร -->
+          <div class="absolute left-1/2 top-2.5 z-10 h-1.5 w-9 -translate-x-1/2 rounded-full
+                      bg-[#111111] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)]"></div>
+
+          <div class="rounded-xl bg-[#111111] px-2 pb-2 pt-6">
+            <!-- กรอบรูป -->
+            <div class="overflow-hidden rounded-lg border border-[#f0efdc]/30 bg-[#1c1c1c]">
+              <img src="assets/img/c77b3f86-874d-4012-b656-8942f229e204.png" alt="มาสคอต"
+                   draggable="false"
+                   class="w-full select-none" />
+            </div>
+
+            <!-- ชื่อ/ตำแหน่ง -->
+            <p class="mt-2 text-center font-serif text-[13px] font-bold leading-none tracking-wide text-[#f0efdc]">
+            KAOLOP
+            </p>
+            <p class="mt-1 text-center text-[8px] uppercase tracking-[0.2em] text-[#f0efdc]/60">
+              
+            </p>
+
+            <!-- แถบบาร์โค้ดตกแต่ง -->
+            <div class="mt-2 h-3 rounded-sm opacity-80"
+                 style="background: repeating-linear-gradient(90deg, #f0efdc 0 2px, transparent 2px 4px, #f0efdc 4px 5px, transparent 5px 8px)"></div>
+          </div>
+
+          <!-- เงาสะท้อนบนบัตร -->
+          <div class="pointer-events-none absolute inset-0 rounded-2xl
+                      bg-gradient-to-br from-white/25 via-transparent to-transparent"></div>
+        </div>
+      </button>
+    </div>
+  </div>
+</div><div class="pointer-events-none fixed left-3 top-0 z-40 w-[120px] md:left-auto md:right-10"
+     [style.--p]="progress()">
+
+  <!-- ส่วนที่แกว่ง จุดหมุนอยู่กลางสายคล้อง ที่ขอบบนจอ -->
+  <div [class.spider-idle]="!moving()" [class.spider-moving]="moving()"
+       style="transform-origin: 50% 0">
+
+    <!-- สายคล้อง: ยาวขึ้นตาม scroll -->
+    <div class="mx-auto w-[14px] transition-[height] duration-200 ease-out"
+         style="height: calc(1.5rem + var(--p, 0) * 50vh);
+                background: repeating-linear-gradient(135deg, #f0efdc 0 6px, #2a2a2a 6px 12px);
+                box-shadow: inset 2px 0 0 rgba(255,255,255,.18), inset -2px 0 0 rgba(0,0,0,.4)"></div>
+
+    <!-- คลิปโลหะ + ห่วง -->
+    <div class="mx-auto h-3 w-5 rounded-t-md border-2 border-b-0 border-[#8d8c7c]
+                bg-gradient-to-b from-[#e6e5d3] to-[#9a998a]"></div>
+    <div class="mx-auto -mb-2 h-4 w-3 rounded-full border-[3px] border-[#b9b8a6]"></div>
+
+    <div class="relative">
+      @if (bubble()) {
+        <div class="absolute left-[105%] top-[30%] z-10 whitespace-nowrap rounded-full bg-[#f0efdc] px-4 py-1 font-serif text-sm font-semibold text-[#111111] shadow-lg md:left-auto md:right-[105%]">
+          {{ bubble() }}
+        </div>
+      }
+
+      <button type="button" (click)="poke()" aria-label="มาสคอต"
+              class="pointer-events-auto block w-full cursor-pointer"
+              style="perspective: 700px">
+
+        <!-- ตัวบัตร -->
+        <div class="relative rounded-2xl bg-[#f0efdc] p-1.5 shadow-[0_14px_24px_rgba(0,0,0,0.55)]"
+             [class.spider-spin]="spinning()">
+
+          <!-- ช่องเจาะบัตร -->
+          <div class="absolute left-1/2 top-2.5 z-10 h-1.5 w-9 -translate-x-1/2 rounded-full
+                      bg-[#111111] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)]"></div>
+
+          <div class="rounded-xl bg-[#111111] px-2 pb-2 pt-6">
+            <!-- กรอบรูป -->
+            <div class="overflow-hidden rounded-lg border border-[#f0efdc]/30 bg-[#1c1c1c]">
+              <img src="assets/img/c77b3f86-874d-4012-b656-8942f229e204.png" alt="มาสคอต"
+                   draggable="false"
+                   class="w-full select-none" />
+            </div>
+
+            <!-- ชื่อ/ตำแหน่ง -->
+            <p class="mt-2 text-center font-serif text-[13px] font-bold leading-none tracking-wide text-[#f0efdc]">
+              MASCOT
+            </p>
+            <p class="mt-1 text-center text-[8px] uppercase tracking-[0.2em] text-[#f0efdc]/60">
+              Official Guide
+            </p>
+
+            <!-- แถบบาร์โค้ดตกแต่ง -->
+            <div class="mt-2 h-3 rounded-sm opacity-80"
+                 style="background: repeating-linear-gradient(90deg, #f0efdc 0 2px, transparent 2px 4px, #f0efdc 4px 5px, transparent 5px 8px)"></div>
+          </div>
+
+          <!-- เงาสะท้อนบนบัตร -->
+          <div class="pointer-events-none absolute inset-0 rounded-2xl
+                      bg-gradient-to-br from-white/25 via-transparent to-transparent"></div>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<section id="contact" class="min-h-screen bg-[#111111] px-6 pb-24 pt-32 text-[#f0efdc]">
+  <div class="mx-auto max-w-[1000px]">
+
+    <div appReveal class="mb-12 flex items-center gap-4">
+      <span class="h-[27px] w-[27px] rounded-full border border-[#f0efdc]/70"></span>
+      <h2 class="font-serif text-5xl font-black tracking-tight md:text-7xl">CONTACT</h2>
+    </div>
+
+    <div class="grid gap-10 md:grid-cols-2">
+
+      <div appReveal>
+        <p class="text-lg text-[#f0efdc]/75">สนใจร่วมงานหรืออยากคุยกัน ติดต่อได้เลยครับ</p>
+        <a [href]="'mailto:' + email" class="mt-4 inline-block font-serif text-2xl font-bold underline-offset-4 hover:underline">
+          {{ email }}
+        </a>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          @for (s of socials; track s.label) {
+            <a [href]="s.url" target="_blank" rel="noopener"
+               class="rounded-full border border-[#f0efdc]/50 px-5 py-1.5 font-serif transition hover:bg-[#f0efdc] hover:text-[#111111]">
+              {{ s.label }}
+            </a>
+          }
+        </div>
+      </div>
+
+      <div appReveal [appRevealDelay]="150" class="space-y-4 rounded-3xl border border-white/20 bg-white/[0.03] p-7">
+        <input type="text" placeholder="ชื่อ" [ngModel]="name()" (ngModelChange)="name.set($event)"
+               class="w-full rounded-full border border-[#f0efdc]/40 bg-transparent px-5 py-2 outline-none placeholder:text-[#f0efdc]/40 focus:border-[#f0efdc]" />
+        <input type="email" placeholder="อีเมลของคุณ" [ngModel]="from()" (ngModelChange)="from.set($event)"
+               class="w-full rounded-full border border-[#f0efdc]/40 bg-transparent px-5 py-2 outline-none placeholder:text-[#f0efdc]/40 focus:border-[#f0efdc]" />
+        <textarea rows="5" placeholder="ข้อความ" [ngModel]="message()" (ngModelChange)="message.set($event)"
+                  class="w-full rounded-3xl border border-[#f0efdc]/40 bg-transparent px-5 py-3 outline-none placeholder:text-[#f0efdc]/40 focus:border-[#f0efdc]"></textarea>
+        <button type="button" (click)="send()"
+                class="rounded-full bg-[#f0efdc] px-7 py-2 font-serif font-semibold text-[#111111] transition hover:opacity-85">
+          ส่งข้อความ
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

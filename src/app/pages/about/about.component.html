@@ -1,0 +1,34 @@
+<section id="about" class="min-h-screen bg-[#111111] px-6 pb-24 pt-32 text-[#f0efdc]">
+  <div class="mx-auto max-w-[1000px]">
+
+    <div appReveal class="mb-12 flex items-center gap-4">
+      <span class="h-[27px] w-[27px] rounded-full border border-[#f0efdc]/70"></span>
+      <h2 class="font-serif text-5xl font-black tracking-tight md:text-7xl">ABOUT</h2>
+    </div>
+
+    <div class="grid items-start gap-10 md:grid-cols-[280px_1fr]">
+      <div appReveal class="mx-auto h-[260px] w-[260px] overflow-hidden rounded-full border border-[#f0efdc]/40 shadow-[0_0_60px_rgba(240,239,220,0.12)]">
+        <img src="assets/img/บอล.jpg" alt="รูปของเคารพ" class="h-full w-full object-cover" />
+      </div>
+
+      <div>
+        <h3 appReveal [appRevealDelay]="100" class="font-serif text-3xl font-bold">สวัสดีครับ ผมนายเคารพ</h3>
+        <p appReveal [appRevealDelay]="200" class="mt-4 leading-relaxed text-[#f0efdc]/75">
+          ผมเป็น Full-stack Developer ที่ทำงานกับ Angular ฝั่งหน้าบ้านและ PHP/MySQL ฝั่งหลังบ้าน
+          ปัจจุบันพัฒนาระบบจัดการหลักสูตรสำหรับมหาวิทยาลัย ให้ใช้งานง่ายสำหรับทั้งนักศึกษาและอาจารย์
+          (แก้ข้อความแนะนำตัวตรงนี้ได้เลย)
+        </p>
+
+        <ol class="mt-10 space-y-5 border-l border-[#f0efdc]/30 pl-6">
+          @for (t of timeline; track $index; let i = $index) {
+            <li appReveal [appRevealDelay]="300 + i * 120" class="relative">
+              <span class="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-[#f0efdc]"></span>
+              <span class="rounded-full border border-[#f0efdc]/50 px-3 py-0.5 font-serif text-sm">{{ t.year }}</span>
+              <p class="mt-2">{{ t.text }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

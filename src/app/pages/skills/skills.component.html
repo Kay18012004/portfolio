@@ -1,0 +1,26 @@
+<section id="skills" class="min-h-screen bg-[#111111] px-6 pb-24 pt-32 text-[#f0efdc]">
+  <div class="mx-auto max-w-[1000px]">
+
+    <div appReveal class="mb-12 flex items-center gap-4">
+      <span class="h-[27px] w-[27px] rounded-full border border-[#f0efdc]/70"></span>
+      <h2 class="font-serif text-5xl font-black tracking-tight md:text-7xl">SKILLS</h2>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      @for (g of groups; track g.title; let i = $index) {
+        <div appReveal [appRevealDelay]="i * 120"
+             class="rounded-3xl border border-white/20 bg-white/[0.03] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#f0efdc]/60">
+          <h3 class="mb-5 font-serif text-xl font-bold italic">{{ g.title }}</h3>
+          <ul class="space-y-3">
+            @for (item of g.items; track item) {
+              <li class="flex items-center gap-3">
+                <span class="h-2 w-2 rounded-full bg-[#f0efdc]"></span>
+                {{ item }}
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>
