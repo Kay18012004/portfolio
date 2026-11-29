@@ -1,131 +1,117 @@
-<div class="pointer-events-none fixed left-3 top-0 z-40 w-[120px] md:left-auto md:right-10"
-     [style.--p]="progress()">
+<!-- ==================== จอเล็ก (< md): ปุ่มกลมมุมล่างขวา ไม่บังเนื้อหา ==================== -->
+<div class="fixed bottom-4 right-4 z-40 md:hidden">
+  @if (!opened()) {
+    <button type="button" (click)="toggleOpen()" aria-label="เปิดบัตรมาสคอต"
+            class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#f3f1de] bg-[#141414] p-0.5 shadow-lg transition active:scale-95">
+      <img src="assets/img/c77b3f86-874d-4012-b656-8942f229e204.png" alt="มาสคอต"
+           class="h-full w-full rounded-full object-cover" />
+    </button>
+  } @else {
+    <div class="w-[175px] rounded-2xl border border-black/15 bg-gradient-to-b from-[#faf9f2] to-[#efede0] p-3 text-center text-[#141414] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-black/10 pb-1.5">
+        <span class="font-serif text-[11px] font-extrabold">สวัสดีครับ! 👋</span>
+        <button type="button" (click)="toggleOpen()" aria-label="ปิด"
+                class="flex h-5 w-5 items-center justify-center rounded-full bg-black/10 text-[10px] font-bold">
+          ✕
+        </button>
+      </div>
 
-  <!-- ส่วนที่แกว่ง จุดหมุนอยู่กลางสายคล้อง ที่ขอบบนจอ -->
-  <div [class.spider-idle]="!moving()" [class.spider-moving]="moving()"
-       style="transform-origin: 50% 0">
+      <div class="my-2 space-y-1 text-[10px] font-medium leading-snug text-[#2b2b2b]">
+        <p>บัตรผ่านเข้าชมผลงานครับ 🎫</p>
+        <p class="text-[#444444]">เลื่อนลงไปดูผลงานสิ</p>
+      </div>
 
-    <!-- สายคล้อง: ยาวขึ้นตาม scroll -->
-    <div class="mx-auto w-[14px] transition-[height] duration-200 ease-out"
-         style="height: calc(1.5rem + var(--p, 0) * 50vh);
-                background: repeating-linear-gradient(135deg, #f0efdc 0 6px, #2a2a2a 6px 12px);
-                box-shadow: inset 2px 0 0 rgba(255,255,255,.18), inset -2px 0 0 rgba(0,0,0,.4)"></div>
-
-    <!-- คลิปโลหะ + ห่วง -->
-    <div class="mx-auto h-3 w-5 rounded-t-md border-2 border-b-0 border-[#8d8c7c]
-                bg-gradient-to-b from-[#e6e5d3] to-[#9a998a]"></div>
-    <div class="mx-auto -mb-2 h-4 w-3 rounded-full border-[3px] border-[#b9b8a6]"></div>
-
-    <div class="relative">
-      @if (bubble()) {
-        <div class="absolute left-[105%] top-[30%] z-10 whitespace-nowrap rounded-full bg-[#f0efdc] px-4 py-1 font-serif text-sm font-semibold text-[#111111] shadow-lg md:left-auto md:right-[105%]">
-          {{ bubble() }}
-        </div>
-      }
-
-      <button type="button" (click)="poke()" aria-label="มาสคอต"
-              class="pointer-events-auto block w-full cursor-pointer"
-              style="perspective: 700px">
-
-        <!-- ตัวบัตร -->
-        <div class="relative rounded-2xl bg-[#f0efdc] p-1.5 shadow-[0_14px_24px_rgba(0,0,0,0.55)]"
-             [class.spider-spin]="spinning()">
-
-          <!-- ช่องเจาะบัตร -->
-          <div class="absolute left-1/2 top-2.5 z-10 h-1.5 w-9 -translate-x-1/2 rounded-full
-                      bg-[#111111] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)]"></div>
-
-          <div class="rounded-xl bg-[#111111] px-2 pb-2 pt-6">
-            <!-- กรอบรูป -->
-            <div class="overflow-hidden rounded-lg border border-[#f0efdc]/30 bg-[#1c1c1c]">
-              <img src="assets/img/c77b3f86-874d-4012-b656-8942f229e204.png" alt="มาสคอต"
-                   draggable="false"
-                   class="w-full select-none" />
-            </div>
-
-            <!-- ชื่อ/ตำแหน่ง -->
-            <p class="mt-2 text-center font-serif text-[13px] font-bold leading-none tracking-wide text-[#f0efdc]">
-            KAOLOP
-            </p>
-            <p class="mt-1 text-center text-[8px] uppercase tracking-[0.2em] text-[#f0efdc]/60">
-              
-            </p>
-
-            <!-- แถบบาร์โค้ดตกแต่ง -->
-            <div class="mt-2 h-3 rounded-sm opacity-80"
-                 style="background: repeating-linear-gradient(90deg, #f0efdc 0 2px, transparent 2px 4px, #f0efdc 4px 5px, transparent 5px 8px)"></div>
-          </div>
-
-          <!-- เงาสะท้อนบนบัตร -->
-          <div class="pointer-events-none absolute inset-0 rounded-2xl
-                      bg-gradient-to-br from-white/25 via-transparent to-transparent"></div>
-        </div>
-      </button>
+      <p class="rounded-full bg-[#141414] px-2 py-1 text-[9px] font-semibold text-[#f3f1de]">
+        ติดต่อได้ท้ายหน้านะ
+      </p>
     </div>
-  </div>
-</div><div class="pointer-events-none fixed left-3 top-0 z-40 w-[120px] md:left-auto md:right-10"
+  }
+</div>
+
+<!-- ==================== จอใหญ่ (md ขึ้นไป): บัตรห้อยสายคล้องเปิดปกได้ ==================== -->
+<div class="pointer-events-none fixed right-10 top-0 z-40 hidden w-[138px] md:block"
      [style.--p]="progress()">
 
   <!-- ส่วนที่แกว่ง จุดหมุนอยู่กลางสายคล้อง ที่ขอบบนจอ -->
   <div [class.spider-idle]="!moving()" [class.spider-moving]="moving()"
        style="transform-origin: 50% 0">
 
-    <!-- สายคล้อง: ยาวขึ้นตาม scroll -->
+    <!-- สายคล้อง: ยืดยาวตาม scroll -->
     <div class="mx-auto w-[14px] transition-[height] duration-200 ease-out"
          style="height: calc(1.5rem + var(--p, 0) * 50vh);
-                background: repeating-linear-gradient(135deg, #f0efdc 0 6px, #2a2a2a 6px 12px);
-                box-shadow: inset 2px 0 0 rgba(255,255,255,.18), inset -2px 0 0 rgba(0,0,0,.4)"></div>
+                background: repeating-linear-gradient(135deg, #f3f1de 0 6px, #252525 6px 12px);
+                box-shadow: inset 2px 0 0 rgba(255,255,255,.22), inset -2px 0 0 rgba(0,0,0,.4)"></div>
 
     <!-- คลิปโลหะ + ห่วง -->
-    <div class="mx-auto h-3 w-5 rounded-t-md border-2 border-b-0 border-[#8d8c7c]
-                bg-gradient-to-b from-[#e6e5d3] to-[#9a998a]"></div>
-    <div class="mx-auto -mb-2 h-4 w-3 rounded-full border-[3px] border-[#b9b8a6]"></div>
+    <div class="mx-auto h-3 w-5 rounded-t-md border-2 border-b-0 border-[#949280]
+                bg-gradient-to-b from-[#eceadc] to-[#9a9888]"></div>
+    <div class="mx-auto -mb-2 h-4 w-3 rounded-full border-[3px] border-[#c2c0ae] shadow-sm"></div>
 
-    <div class="relative">
-      @if (bubble()) {
-        <div class="absolute left-[105%] top-[30%] z-10 whitespace-nowrap rounded-full bg-[#f0efdc] px-4 py-1 font-serif text-sm font-semibold text-[#111111] shadow-lg md:left-auto md:right-[105%]">
-          {{ bubble() }}
+    <!-- กล่องหลัก: เอาเมาส์ไปโดน (hover) เปิดปกทันที หรือคลิกสลับเปิด/ปิด (ไม่หมุน) -->
+    <div class="group pointer-events-auto relative h-[220px] w-full cursor-pointer select-none"
+         (click)="toggleOpen()"
+         style="perspective: 1500px; transform-style: preserve-3d;">
+
+      <!-- ด้านในตัวการ์ด -->
+      <div class="flex h-full w-full flex-col justify-between rounded-2xl border border-black/15 bg-gradient-to-b from-[#faf9f2] to-[#efede0] px-2.5 py-3 text-center text-[#141414] shadow-[0_16px_28px_rgba(0,0,0,0.5)]">
+        <div class="border-b border-black/10 pb-1.5">
+          <p class="font-serif text-[11px] font-extrabold tracking-wide text-[#111111]">
+            สวัสดีครับ! 👋
+          </p>
         </div>
-      }
 
-      <button type="button" (click)="poke()" aria-label="มาสคอต"
-              class="pointer-events-auto block w-full cursor-pointer"
-              style="perspective: 700px">
+        <div class="space-y-1.5 text-[9.5px] font-medium leading-[1.35] text-[#2b2b2b]">
+          <p>เปิดปกดูรายละเอียดได้เลย 册</p>
+          <p>บัตรผ่านเข้าชมผลงานครับ 🎫</p>
+          <p class="text-[#444444]">เลื่อนลงไปดูผลงานสิ</p>
+        </div>
 
-        <!-- ตัวบัตร -->
-        <div class="relative rounded-2xl bg-[#f0efdc] p-1.5 shadow-[0_14px_24px_rgba(0,0,0,0.55)]"
-             [class.spider-spin]="spinning()">
+        <div class="pt-1">
+          <p class="rounded-full bg-[#141414] px-2 py-1 text-[8.5px] font-semibold tracking-wide text-[#f3f1de] shadow-sm">
+            ติดต่อได้ท้ายหน้านะ
+          </p>
+        </div>
+      </div>
 
-          <!-- ช่องเจาะบัตร -->
-          <div class="absolute left-1/2 top-2.5 z-10 h-1.5 w-9 -translate-x-1/2 rounded-full
-                      bg-[#111111] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)]"></div>
+      <!-- ปกด้านหน้า: พับเปิดจากขอบซ้าย (-80deg) เมื่อ hover หรือ opened() -->
+      <div class="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-[#f6f5e6] to-[#e4e1c8] p-1.5 shadow-[2px_4px_14px_rgba(0,0,0,0.65)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:[transform:rotateY(-80deg)]"
+           style="transform-origin: 0% 50%; transform-style: preserve-3d;"
+           [style.transform]="opened() ? 'rotateY(-80deg)' : null">
 
-          <div class="rounded-xl bg-[#111111] px-2 pb-2 pt-6">
-            <!-- กรอบรูป -->
-            <div class="overflow-hidden rounded-lg border border-[#f0efdc]/30 bg-[#1c1c1c]">
-              <img src="assets/img/c77b3f86-874d-4012-b656-8942f229e204.png" alt="มาสคอต"
-                   draggable="false"
-                   class="w-full select-none" />
-            </div>
+        <!-- สันปกด้านซ้าย -->
+        <div class="pointer-events-none absolute bottom-1.5 left-1.5 top-1.5 w-1.5 rounded-l-xl bg-black/15"></div>
 
-            <!-- ชื่อ/ตำแหน่ง -->
-            <p class="mt-2 text-center font-serif text-[13px] font-bold leading-none tracking-wide text-[#f0efdc]">
-            KAOLOP
+        <!-- ช่องเจาะบัตร -->
+        <div class="absolute left-1/2 top-2.5 z-10 h-1.5 w-9 -translate-x-1/2 rounded-full
+                    bg-[#121212] ring-1 ring-white/40 shadow-[inset_0_1px_2px_rgba(0,0,0,0.85)]"></div>
+
+        <div class="flex h-full flex-col justify-between rounded-xl border border-white/10 bg-gradient-to-b from-[#171717] to-[#0e0e0e] px-2 pb-2 pt-6">
+          <!-- กรอบรูป -->
+          <div class="overflow-hidden rounded-lg border border-[#f3f1de]/25 bg-[#1e1e1e] shadow-inner">
+            <img src="assets/img/c77b3f86-874d-4012-b656-8942f229e204.png" alt="มาสคอต"
+                 draggable="false"
+                 class="h-24 w-full object-cover select-none transition-transform duration-500 group-hover:scale-105" />
+          </div>
+
+          <div>
+            <!-- ชื่อ/คำแนะนำ -->
+            <p class="mt-1.5 text-center font-serif text-[13px] font-bold leading-none tracking-[0.08em] text-[#f3f1de]">
+              KAOLOP
             </p>
-            <p class="mt-1 text-center text-[8px] uppercase tracking-[0.2em] text-[#f0efdc]/60">
-              Official Guide
+            <p class="mt-1 text-center text-[7.5px] uppercase tracking-[0.2em] text-[#f3f1de]/65">
+              Hover or Click
             </p>
 
             <!-- แถบบาร์โค้ดตกแต่ง -->
-            <div class="mt-2 h-3 rounded-sm opacity-80"
-                 style="background: repeating-linear-gradient(90deg, #f0efdc 0 2px, transparent 2px 4px, #f0efdc 4px 5px, transparent 5px 8px)"></div>
+            <div class="mt-1.5 h-2.5 rounded-sm opacity-85"
+                 style="background: repeating-linear-gradient(90deg, #f3f1de 0 2px, transparent 2px 4px, #f3f1de 4px 5px, transparent 5px 8px)"></div>
           </div>
-
-          <!-- เงาสะท้อนบนบัตร -->
-          <div class="pointer-events-none absolute inset-0 rounded-2xl
-                      bg-gradient-to-br from-white/25 via-transparent to-transparent"></div>
         </div>
-      </button>
+
+        <!-- เงาสะท้อนบนปก -->
+        <div class="pointer-events-none absolute inset-0 rounded-2xl
+                    bg-gradient-to-br from-white/30 via-transparent to-transparent"></div>
+      </div>
     </div>
   </div>
 </div>
